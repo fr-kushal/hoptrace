@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 20% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 20% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 217 20% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 20% 20%;
+    --input: 217 20% 14%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 5%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 92%;
+    --secondary-foreground: 222 47% 5%;
+    --muted: 210 40% 95%;
+    --muted-foreground: 215 20% 40%;
+    --accent: 210 40% 92%;
+    --accent-foreground: 222 47% 5%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 217 91% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(
+        ellipse 80% 80% at 50% -20%,
+        rgba(10, 122, 255, 0.08),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 40% 40% at 80% 80%,
+        rgba(124, 58, 237, 0.04),
+        transparent
+      );
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply backdrop-blur-md border border-white/10 bg-white/5 shadow-glass rounded-xl;
+  }
+
+  /* Glassmorphism panel */
+  .glass-panel {
+    @apply backdrop-blur-xl border border-white/5 bg-surface-900/60 rounded-2xl;
+  }
+
+  /* Risk level badges */
+  .badge-low {
+    @apply bg-green-500/15 text-green-400 border border-green-500/30 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-moderate {
+    @apply bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-high {
+    @apply bg-red-500/15 text-red-400 border border-red-500/30 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-critical {
+    @apply bg-purple-500/15 text-purple-400 border border-purple-500/30 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-brand-300 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-danger {
+    @apply bg-gradient-to-r from-red-400 via-orange-400 to-amber-400 bg-clip-text text-transparent;
+  }
+
+  /* Shimmer loading */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.02) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Node risk colors for React Flow */
+  .node-low-risk {
+    border-color: rgb(34, 197, 94) !important;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+  }
+  .node-moderate-risk {
+    border-color: rgb(245, 158, 11) !important;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+  }
+  .node-high-risk {
+    border-color: rgb(239, 68, 68) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+  }
+  .node-critical-risk {
+    border-color: rgb(124, 58, 237) !important;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    animation: pulse-glow 2s infinite;
+  }
+  .node-hallucinated {
+    border-color: rgb(239, 68, 68) !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+  }
+  .node-propagation-origin {
+    border-color: rgb(245, 158, 11) !important;
+    background: rgba(245, 158, 11, 0.15) !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+  }
+  .node-affected {
+    border-color: rgb(239, 68, 68) !important;
+    background: rgba(239, 68, 68, 0.05) !important;
+    @apply animate-propagate;
+  }
+
+  /* Pipeline stage indicator */
+  .stage-complete { @apply text-green-400; }
+  .stage-active { @apply text-brand-400 animate-pulse; }
+  .stage-pending { @apply text-muted-foreground; }
+  .stage-error { @apply text-red-400; }
+
+  /* Metric card */
+  .metric-card {
+    @apply glass-card p-4 flex flex-col gap-1 hover:border-white/20 transition-all duration-200;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-muted-foreground hover:text-foreground hover:bg-white/5
+           transition-all duration-150 cursor-pointer;
+  }
+  .nav-item-active {
+    @apply nav-item text-foreground bg-brand-500/10 border border-brand-500/20;
+  }
+
+  /* Risk meter */
+  .risk-meter-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Animated progress bar */
+  .progress-bar {
+    @apply relative overflow-hidden bg-surface-800 rounded-full;
+  }
+  .progress-bar::after {
+    content: '';
+    @apply absolute inset-0 shimmer;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-thin { scrollbar-width: thin; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* React Flow override */
+  .react-flow__node {
+    border-radius: 12px !important;
+  }
+  .react-flow__edge-path {
+    stroke-width: 2;
+  }
+  .react-flow__controls {
+    @apply glass-panel !important;
+  }
+  .react-flow__minimap {
+    @apply glass-panel !important;
+  }
+}

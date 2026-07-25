@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Next.js & Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.npm
+*.log
+
+# Databases & Local Cache
+*.db
+*.sqlite3
+data/
+datasets_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Antigravity IDE / OS
+.DS_Store
+Thumbs.db
+.gemini/
+.agents/

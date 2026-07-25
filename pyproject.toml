@@ -1,0 +1,109 @@
+[tool.poetry]
+name = "hoptraceplusplus"
+version = "1.0.0"
+description = "HopTrace — Multi-Hop Reasoning Hallucination Detection & Analysis Platform"
+authors = ["HopTrace Research Team"]
+readme = "README.md"
+packages = [
+    {include = "backend"},
+    {include = "ai_engine"},
+    {include = "graph_engine"},
+    {include = "hallucination_engine"},
+    {include = "correction_engine"},
+    {include = "evaluation"},
+    {include = "datasets"},
+]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi = {extras = ["all"], version = "^0.115.0"}
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+pydantic = "^2.10.0"
+pydantic-settings = "^2.6.0"
+python-multipart = "^0.0.18"
+httpx = "^0.28.0"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.36"}
+asyncpg = "^0.30.0"
+psycopg2-binary = "^2.9.10"
+alembic = "^1.14.0"
+greenlet = "^3.1.1"
+
+# ── Cache / Queue ─────────────────────────────────────────────────────────────
+redis = {extras = ["hiredis"], version = "^5.2.0"}
+celery = {extras = ["redis"], version = "^5.4.0"}
+flower = "^2.0.1"
+
+# ── AI / ML ───────────────────────────────────────────────────────────────────
+torch = {version = "^2.5.0", source = "pytorch"}
+transformers = "^4.47.0"
+sentence-transformers = "^3.3.0"
+scikit-learn = "^1.6.0"
+numpy = "^2.1.0"
+pandas = "^2.2.0"
+scipy = "^1.14.0"
+networkx = {extras = ["default"], version = "^3.4.0"}
+
+# ── Datasets ──────────────────────────────────────────────────────────────────
+datasets = "^3.1.0"
+huggingface-hub = "^0.26.0"
+
+# ── LLM Providers ─────────────────────────────────────────────────────────────
+openai = "^1.56.0"
+anthropic = "^0.40.0"
+google-generativeai = "^0.8.0"
+ollama = "^0.4.0"
+
+# ── Visualization / Export ────────────────────────────────────────────────────
+matplotlib = "^3.9.0"
+seaborn = "^0.13.0"
+plotly = "^5.24.0"
+reportlab = "^4.2.0"
+Pillow = "^11.0.0"
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+structlog = "^24.4.0"
+rich = "^13.9.0"
+typer = "^0.15.0"
+python-dotenv = "^1.0.1"
+tenacity = "^9.0.0"
+orjson = "^3.10.0"
+aiofiles = "^24.1.0"
+arrow = "^1.3.0"
+tqdm = "^4.67.0"
+cachetools = "^5.5.0"
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest = {version = "^8.3.0", optional = true}
+pytest-asyncio = {version = "^0.24.0", optional = true}
+pytest-cov = {version = "^6.0.0", optional = true}
+pytest-mock = {version = "^3.14.0", optional = true}
+httpx = "^0.28.0"
+faker = {version = "^33.0.0", optional = true}
+
+[tool.poetry.extras]
+test = ["pytest", "pytest-asyncio", "pytest-cov", "pytest-mock", "faker"]
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --cov=backend --cov=ai_engine --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP"]
