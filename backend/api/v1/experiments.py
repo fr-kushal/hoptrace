@@ -202,7 +202,7 @@ async def _run_experiment_background(
     """Run experiment in background with database updates."""
     from backend.core.database import get_db_session
     from ai_engine.pipeline import PipelineConfig, ResearchPipeline
-    from datasets.base import get_dataset_loader
+    from dataset_layer.base import get_dataset_loader
     from evaluation.metrics import EvaluationEngine, MetricsComputer
 
     logger.info("experiment_background_started", experiment_id=experiment_id)

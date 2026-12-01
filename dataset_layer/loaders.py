@@ -15,7 +15,7 @@ from typing import Any
 
 from backend.core.config import settings
 from backend.core.logging import get_logger
-from datasets.base import (
+from dataset_layer.base import (
     BaseDatasetLoader,
     DatasetInfo,
     DatasetSample,
@@ -51,17 +51,33 @@ class HotpotQALoader(BaseDatasetLoader):
 
     def download(self) -> None:
         try:
-            from datasets import load_dataset
-            logger.info("downloading_hotpotqa")
-            ds = load_dataset("hotpot_qa", "fullwiki", cache_dir=str(self.hf_cache))
-            for split in ["train", "validation"]:
-                if split in ds:
-                    samples = self._convert(ds[split], split)
-                    self._save_to_cache(samples, split)
-            logger.info("hotpotqa_downloaded")
+            self._download_via_hf_api()
+            logger.info("hotpotqa_downloaded_via_hf_api")
         except Exception as exc:
-            logger.error("hotpotqa_download_error", error=str(exc))
-            raise
+            logger.warning("hotpotqa_api_fallback_trigger", error=str(exc))
+            try:
+                import importlib
+                hf = importlib.import_module("datasets")
+                ds = hf.load_dataset("hotpot_qa", "fullwiki", cache_dir=str(self.hf_cache))
+                for split in ["train", "validation"]:
+                    if split in ds:
+                        samples = self._convert(ds[split], split)
+                        self._save_to_cache(samples, split)
+                logger.info("hotpotqa_downloaded")
+            except Exception as exc2:
+                logger.error("hotpotqa_download_error", error=str(exc2))
+                raise
+
+    def _download_via_hf_api(self, limit: int = 100) -> None:
+        import urllib.request, json
+        for split in ["train", "validation"]:
+            url = f"https://datasets-server.huggingface.co/rows?dataset=hotpotqa%2Fhotpot_qa&config=distractor&split={split}&offset=0&length={limit}"
+            req = urllib.request.Request(url, headers={"User-Agent": "HopTrace/1.0"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                raw_items = [row["row"] for row in data.get("rows", [])]
+                samples = self._convert(raw_items, split)
+                self._save_to_cache(samples, split)
 
     def _convert(self, hf_split: Any, split: str) -> list[DatasetSample]:
         samples = []

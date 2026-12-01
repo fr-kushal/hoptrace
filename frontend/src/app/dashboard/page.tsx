@@ -20,17 +20,32 @@ import {
   GitBranch,
   ShieldAlert,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { queriesApi, type QueryResponse } from "@/lib/api";
 import { usePipelineStore } from "@/lib/store";
 import { cn, formatLatency, formatPercentage } from "@/lib/utils";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { ReasoningGraphView } from "@/components/graph/ReasoningGraphView";
 import { HallucinationPanel } from "@/components/hallucination/HallucinationPanel";
 import { PipelineTimeline } from "@/components/pipeline/PipelineTimeline";
 import { CorrectionView } from "@/components/correction/CorrectionView";
 import { RiskMeter } from "@/components/hallucination/RiskMeter";
 import { PropagationView } from "@/components/propagation/PropagationView";
 import { EvidencePanel } from "@/components/evidence/EvidencePanel";
+
+const ReasoningGraphView = dynamic(
+  () => import("@/components/graph/ReasoningGraphView").then((mod) => mod.ReasoningGraphView),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full min-h-[400px] w-full items-center justify-center rounded-xl border border-white/10 bg-slate-900/40 p-8 text-center text-sm text-slate-400">
+        <div className="flex flex-col items-center gap-2">
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+          <span>Loading interactive reasoning graph...</span>
+        </div>
+      </div>
+    ),
+  }
+);
 
 const PROVIDERS = ["mock", "openai", "claude", "gemini", "ollama"] as const;
 

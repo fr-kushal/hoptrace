@@ -382,8 +382,8 @@ Provide the corrected version of this specific hop in JSON format."""
 
         try:
             response = await self.provider.generate(question=synthesis_prompt)
-            if response.final_answer and len(response.final_answer) > 10:
-                return response.final_answer
+            if response.final_answer and len(response.final_answer.strip()) > 0:
+                return response.final_answer.strip()
         except Exception as exc:
             logger.error("corrected_answer_generation_error", error=str(exc))
 

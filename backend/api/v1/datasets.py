@@ -18,7 +18,7 @@ DATASET_REGISTRY = {
 
 @router.get("", summary="List all datasets")
 async def list_datasets() -> list[dict[str, Any]]:
-    from datasets.base import get_dataset_loader, get_all_dataset_names
+    from dataset_layer.base import get_dataset_loader, get_all_dataset_names
     results = []
     for name in get_all_dataset_names():
         try:
@@ -40,7 +40,7 @@ async def download_dataset(
 
     async def _download() -> None:
         try:
-            from datasets.base import get_dataset_loader
+            from dataset_layer.base import get_dataset_loader
             loader = get_dataset_loader(dataset_name)
             loader.download()
             logger.info("dataset_downloaded", dataset=dataset_name)
@@ -59,7 +59,7 @@ async def get_samples(
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     try:
-        from datasets.base import get_dataset_loader
+        from dataset_layer.base import get_dataset_loader
         loader = get_dataset_loader(dataset_name)
         all_samples = loader.load_split(split, max_samples=offset + limit)
         samples = all_samples[offset:offset + limit]
@@ -81,7 +81,7 @@ async def get_dataset_stats(
     split: str = Query(default="validation"),
 ) -> dict[str, Any]:
     try:
-        from datasets.base import get_dataset_loader
+        from dataset_layer.base import get_dataset_loader
         loader = get_dataset_loader(dataset_name)
         samples = loader.load_split(split, max_samples=200)
         stats = loader.compute_statistics(samples)

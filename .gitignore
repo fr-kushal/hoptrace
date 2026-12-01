@@ -20,6 +20,8 @@ frontend/build/
 *.sqlite3
 data/
 datasets_cache/
+/datasets/cache/
+/dataset_layer/cache/
 .pytest_cache/
 .coverage
 htmlcov/

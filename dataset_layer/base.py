@@ -211,4 +211,4 @@ def get_all_dataset_names() -> list[str]:
 
 def _import_all_loaders() -> None:
     """Import all loader modules to trigger registration."""
-    from datasets import loaders  # noqa: F401
+    from dataset_layer import loaders  # noqa: F401
